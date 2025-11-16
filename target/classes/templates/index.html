@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PetAdopt - Find Your Perfect Companion</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f5f5f5;
+    }
+
+    /* Navbar */
+    .top-nav {
+      background: white;
+      padding: 1rem 0;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #333;
+      text-decoration: none;
+    }
+
+    .logo i {
+      color: #00b4d8;
+      margin-right: 0.5rem;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 2rem;
+      margin: 0;
+    }
+
+    .nav-links a {
+      color: #666;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .nav-links a:hover {
+      color: #00b4d8;
+    }
+
+    .auth-buttons {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .btn-user {
+      background: #e0f7ff;
+      color: #00b4d8;
+      border: none;
+      padding: 0.5rem 1.5rem;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+
+    .btn-admin {
+      background: #333;
+      color: white;
+      border: none;
+      padding: 0.5rem 1.5rem;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)),
+        url('https://images.unsplash.com/photo-1548199973-03cce0bbc87b?w=1600&q=80') center/cover;
+      height: 500px;
+      border-radius: 25px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 2rem auto;
+      max-width: 1200px;
+    }
+
+    .hero-text {
+      text-align: center;
+      color: white;
+      max-width: 700px;
+      padding: 2rem;
+    }
+
+    .hero h1 {
+      font-size: 3.5rem;
+      font-weight: 800;
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      margin-bottom: 2rem;
+      line-height: 1.6;
+    }
+
+    .btn-browse {
+      background: #00b4d8;
+      color: white;
+      padding: 0.75rem 2.5rem;
+      border-radius: 10px;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn-browse:hover {
+      background: #0096c7;
+      color: white;
+    }
+
+    /* Pets Section */
+    .pets-section {
+      padding: 3rem 0;
+    }
+
+    .section-title {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 2rem;
+    }
+
+    .pet-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2rem;
+    }
+
+    .pet-item {
+      background: white;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      transition: transform 0.3s;
+    }
+
+    .pet-item:hover {
+      transform: translateY(-10px);
+    }
+
+    .pet-img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+    }
+
+    .pet-info {
+      padding: 1.5rem;
+    }
+
+    .pet-name {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+
+    .pet-breed {
+      color: #00b4d8;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    .pet-desc {
+      color: #666;
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+    }
+
+    .btn-learn {
+      background: #e0f7ff;
+      color: #00b4d8;
+      border: none;
+      padding: 0.6rem;
+      width: 100%;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+
+    .btn-learn:hover {
+      background: #00b4d8;
+      color: white;
+    }
+
+    /* Footer */
+    .footer {
+      background: white;
+      padding: 2rem 0;
+      margin-top: 4rem;
+      border-top: 1px solid #e0e0e0;
+    }
+
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-links a {
+      color: #666;
+      text-decoration: none;
+      margin: 0 1rem;
+    }
+
+    .footer-links a:hover {
+      color: #00b4d8;
+    }
+
+    .social-icons a {
+      color: #666;
+      margin-left: 1rem;
+      font-size: 1.2rem;
+    }
+
+    .social-icons a:hover {
+      color: #00b4d8;
+    }
+
+    @media (max-width: 768px) {
+      .pet-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+      }
+
+      .hero h1 {
+        font-size: 2rem;
+      }
+
+      .hero {
+        height: 400px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Navigation -->
+  <nav class="top-nav">
+    <div class="container">
+      <div class="d-flex justify-content-between align-items-center">
+        <a href="/" class="logo"><i class="fas fa-paw"></i>PetAdopt</a>
+        <ul class="nav-links d-none d-md-flex">
+          <li><a href="/">Home</a></li>
+          <li><a href="add.html">Add Pet</a></li>
+          <li><a href="pet_detail.html">View Pets</a></li>
+
+        </ul>
+        <div class="auth-buttons">
+          <button class="btn-user" onclick="location.href='/apply'">User Login</button>
+          <button class="btn-admin" onclick="location.href='/admin/applications'">Admin Login</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <div class="container">
+    <div class="hero">
+      <div class="hero-text">
+        <h1>Find Your Perfect Companion</h1>
+        <p>Our mission is to connect loving families with pets in need of a forever home. Start your journey to find a
+          new best friend today.</p>
+        <a href="/pets" class="btn-browse">Browse All Pets</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pets Section -->
+  <section class="pets-section">
+    <div class="container">
+      <h2 class="section-title">Meet Some of Our Friends</h2>
+      <div class="pet-grid">
+
+        <div class="pet-item">
+          <img src="https://images.unsplash.com/photo-1633722715463-d30f4f325e24?w=600&q=80" class="pet-img"
+            alt="Buddy">
+          <div class="pet-info">
+            <div class="pet-name">Buddy</div>
+            <div class="pet-breed">Golden Retriever</div>
+            <p class="pet-desc">A playful and friendly companion for any family.</p>
+            <button class="btn-learn" onclick="location.href='/pets'">Learn More</button>
+          </div>
+        </div>
+
+        <div class="pet-item">
+          <img src="https://images.unsplash.com/photo-1574144611937-0df059b5ef3e?w=600&q=80" class="pet-img" alt="Lucy">
+          <div class="pet-info">
+            <div class="pet-name">Lucy</div>
+            <div class="pet-breed">Tabby Cat</div>
+            <p class="pet-desc">A calm and affectionate cat who loves to nap.</p>
+            <button class="btn-learn" onclick="location.href='/pets'">Learn More</button>
+          </div>
+        </div>
+
+        <div class="pet-item">
+          <img src="https://images.unsplash.com/photo-1568572933382-74d440642117?w=600&q=80" class="pet-img" alt="Max">
+          <div class="pet-info">
+            <div class="pet-name">Max</div>
+            <div class="pet-breed">German Shepherd</div>
+            <p class="pet-desc">An intelligent and loyal dog, great with kids.</p>
+            <button class="btn-learn" onclick="location.href='/pets'">Learn More</button>
+          </div>
+        </div>
+
+        <div class="pet-item">
+          <img src="https://images.unsplash.com/photo-1543466835-00a7907e9de1?w=600&q=80" class="pet-img" alt="Daisy">
+          <div class="pet-info">
+            <div class="pet-name">Daisy</div>
+            <div class="pet-breed">Beagle</div>
+            <p class="pet-desc">A curious and cheerful beagle looking for adventure.</p>
+            <button class="btn-learn" onclick="location.href='/pets'">Learn More</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div>© 2024 PetAdopt Portal. All Rights Reserved.</div>
+        <div class="footer-links">
+          <a href="#">About Us</a>
+          <a href="#">FAQ</a>
+          <a href="#">Contact</a>
+        </div>
+        <div class="social-icons">
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-facebook"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

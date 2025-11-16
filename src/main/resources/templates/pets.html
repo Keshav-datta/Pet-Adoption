@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>🐶 All Pets - Pet Adoption Portal</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+  <link th:href="@{/css/styles.css}" rel="stylesheet"/>
+</head>
+<body>
+<div class="container py-5 fade-in">
+  <!-- Navigation -->
+  <div class="d-flex align-items-center mb-4">
+    <a href="/" class="btn btn-outline-dark me-3">
+      <i class="fas fa-arrow-left"></i> Back to Home
+    </a>
+    <div class="page-header flex-grow-1 text-center">
+      <h1><i class="fas fa-paw"></i> All Pets</h1>
+      <p class="mb-0">Browse all pets in our care</p>
+    </div>
+  </div>
+
+  <!-- Action Bar -->
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div class="d-flex align-items-center">
+      <span class="text-muted me-3">
+        <i class="fas fa-list"></i> <span th:text="${#lists.size(pets)}">0</span> pets found
+      </span>
+    </div>
+    <a href="/add" class="btn btn-success">
+      <i class="fas fa-plus"></i> Add New Pet
+    </a>
+  </div>
+
+  <!-- Pets Grid -->
+  <div class="row" th:if="${pets != null and #lists.size(pets) > 0}">
+    <div class="col-lg-4 col-md-6 mb-4 slide-in" th:each="pet : ${pets}">
+      <div class="card h-100">
+        <div class="position-relative">
+          <img th:src="${pet.imageUrl}" class="card-img-top" style="height:250px; object-fit:cover;" alt="Pet photo"/>
+          <div class="position-absolute top-0 end-0 m-3">
+            <span class="pet-status" 
+                  th:classappend="${pet.status == 'Available'} ? 'status-available' : (${pet.status == 'Adopted'} ? 'status-adopted' : 'status-pending')">
+              <i class="fas" 
+                 th:classappend="${pet.status == 'Available'} ? 'fa-check-circle' : (${pet.status == 'Adopted'} ? 'fa-heart' : 'fa-clock')"></i>
+              <span th:text="${pet.status}">Status</span>
+            </span>
+          </div>
+        </div>
+        <div class="card-body d-flex flex-column">
+          <div class="d-flex justify-content-between align-items-start mb-2">
+            <h5 class="card-title mb-0" th:text="${pet.name}">Name</h5>
+            <div class="text-muted">
+              <i class="fas fa-tag"></i>
+            </div>
+          </div>
+          
+          <div class="mb-3">
+            <p class="text-muted mb-1">
+              <i class="fas fa-dna me-2"></i><strong>Breed:</strong> <span th:text="${pet.breed}">Breed</span>
+            </p>
+            <p class="text-muted mb-1" th:if="${pet.species}">
+              <i class="fas fa-paw me-2"></i><strong>Species:</strong> <span th:text="${pet.species}">Species</span>
+            </p>
+            <p class="text-muted mb-1" th:if="${pet.age}">
+              <i class="fas fa-birthday-cake me-2"></i><strong>Age:</strong> <span th:text="${pet.age}">Age</span>
+            </p>
+          </div>
+          
+          <div class="d-grid mt-auto">
+            <a th:href="@{/pets/{id}(id=${pet.id})}" class="btn btn-primary">
+              <i class="fas fa-eye"></i> View Details
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Empty State -->
+  <div th:if="${pets == null or #lists.isEmpty(pets)}" class="text-center py-5">
+    <div class="alert alert-info d-inline-block">
+      <i class="fas fa-search fa-2x mb-3 d-block"></i>
+      <h4>No pets found</h4>
+      <p class="mb-3">Be the first to add a pet to our portal!</p>
+      <a href="/add" class="btn btn-primary">
+        <i class="fas fa-plus"></i> Add First Pet
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- Floating Action Button -->
+<div class="floating-action">
+  <a href="/add" class="btn btn-success" title="Add New Pet">
+    <i class="fas fa-plus"></i>
+  </a>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title th:text="${pet.name} + ' - Pet Details | Pet Adoption Portal'">Pet Detail</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+  <link th:href="@{/css/styles.css}" rel="stylesheet"/>
+</head>
+<body>
+<div class="container py-5 fade-in">
+  <!-- Navigation -->
+  <div class="d-flex align-items-center mb-4">
+    <a href="/pets" class="btn btn-outline-dark">
+      <i class="fas fa-arrow-left"></i> Back to Pets
+    </a>
+  </div>
+
+  <!-- Pet Details -->
+  <div class="row mb-5">
+    <div class="col-lg-6 mb-4">
+      <div class="card">
+        <div class="position-relative">
+          <img th:src="${pet.imageUrl}" class="card-img-top" style="height:500px; object-fit:cover;" alt="Pet photo"/>
+          <div class="position-absolute top-0 end-0 m-3">
+            <span class="pet-status" 
+                  th:classappend="${pet.status == 'Available'} ? 'status-available' : (${pet.status == 'Adopted'} ? 'status-adopted' : 'status-pending')">
+              <i class="fas" 
+                 th:classappend="${pet.status == 'Available'} ? 'fa-check-circle' : (${pet.status == 'Adopted'} ? 'fa-heart' : 'fa-clock')"></i>
+              <span th:text="${pet.status}">Status</span>
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="col-lg-6">
+      <div class="card h-100">
+        <div class="card-body">
+          <div class="d-flex justify-content-between align-items-start mb-3">
+            <h1 class="card-title" th:text="${pet.name}">Pet Name</h1>
+            <i class="fas fa-heart fa-2x text-danger"></i>
+          </div>
+          
+          <div class="row mb-4">
+            <div class="col-6 mb-3">
+              <div class="d-flex align-items-center">
+                <i class="fas fa-dna text-primary me-3 fa-lg"></i>
+                <div>
+                  <small class="text-muted d-block">Breed</small>
+                  <strong th:text="${pet.breed}">Breed</strong>
+                </div>
+              </div>
+            </div>
+            <div class="col-6 mb-3" th:if="${pet.species}">
+              <div class="d-flex align-items-center">
+                <i class="fas fa-paw text-success me-3 fa-lg"></i>
+                <div>
+                  <small class="text-muted d-block">Species</small>
+                  <strong th:text="${pet.species}">Species</strong>
+                </div>
+              </div>
+            </div>
+            <div class="col-6 mb-3" th:if="${pet.age}">
+              <div class="d-flex align-items-center">
+                <i class="fas fa-birthday-cake text-warning me-3 fa-lg"></i>
+                <div>
+                  <small class="text-muted d-block">Age</small>
+                  <strong th:text="${pet.age}">Age</strong>
+                </div>
+              </div>
+            </div>
+            <div class="col-6 mb-3" th:if="${pet.gender}">
+              <div class="d-flex align-items-center">
+                <i class="fas fa-venus-mars text-info me-3 fa-lg"></i>
+                <div>
+                  <small class="text-muted d-block">Gender</small>
+                  <strong th:text="${pet.gender}">Gender</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="mb-4">
+            <h5><i class="fas fa-info-circle text-primary me-2"></i>About Me</h5>
+            <p class="text-muted" th:text="${pet.description}">Description</p>
+          </div>
+
+          <div class="d-grid gap-2">
+            <a th:href="@{/apply/{petId}(petId=${pet.id})}" 
+               class="btn btn-success btn-lg" 
+               th:if="${pet.status == 'Available'}">
+              <i class="fas fa-heart"></i> Apply to Adopt Me!
+            </a>
+            <div th:if="${pet.status != 'Available'}" class="text-center">
+              <span class="badge bg-warning fs-6 p-3" th:text="'Status: ' + ${pet.status}">Status</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Applications Section -->
+  <div class="card">
+    <div class="card-header">
+      <h4 class="mb-0">
+        <i class="fas fa-file-alt text-primary me-2"></i>Adoption Applications
+        <span class="badge bg-primary ms-2" th:text="${#lists.size(applications)}">0</span>
+      </h4>
+    </div>
+    <div class="card-body">
+      <div th:if="${applications == null or #lists.isEmpty(applications)}" class="text-center py-4">
+        <i class="fas fa-inbox fa-3x text-muted mb-3"></i>
+        <h5 class="text-muted">No applications yet</h5>
+        <p class="text-muted">Be the first to apply for this adorable pet!</p>
+      </div>
+      
+      <div class="row" th:if="${applications != null and #lists.size(applications) > 0}">
+        <div class="col-lg-6 mb-3" th:each="app : ${applications}">
+          <div class="card border-start border-4 border-primary">
+            <div class="card-body">
+              <div class="d-flex justify-content-between align-items-start mb-2">
+                <h5 class="card-title mb-0">
+                  <i class="fas fa-user text-primary me-2"></i>
+                  <span th:text="${app.applicantName}">Applicant</span>
+                </h5>
+                <span class="badge" 
+                      th:classappend="${app.status == 'Approved'} ? 'bg-success' : (${app.status == 'Rejected'} ? 'bg-danger' : 'bg-warning')"
+                      th:text="${app.status}">Status</span>
+              </div>
+              
+              <div class="mb-2">
+                <small class="text-muted">
+                  <i class="fas fa-envelope me-1"></i> <span th:text="${app.email}">Email</span>
+                </small>
+              </div>
+              <div class="mb-2">
+                <small class="text-muted">
+                  <i class="fas fa-phone me-1"></i> <span th:text="${app.phone}">Phone</span>
+                </small>
+              </div>
+              
+              <div th:if="${app.message}" class="mt-3">
+                <small class="text-muted d-block mb-1">Message:</small>
+                <p class="small" th:text="${app.message}">Message</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
