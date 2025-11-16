@@ -47,6 +47,16 @@ public class PetController {
         return "pets";
     }
 
+    @GetMapping("/login")
+    public String login() {
+        return "login";
+    }
+
+    @GetMapping("/admin-login")
+    public String adminLogin() {
+        return "admin-login";
+    }
+
     @GetMapping("/pets/{id}")
     public String petDetail(@PathVariable String id, Model model) {
         Optional<Pet> p = petService.get(id);

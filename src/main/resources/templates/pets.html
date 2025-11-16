@@ -3,100 +3,182 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>🐶 All Pets - Pet Adoption Portal</title>
+  <title>Adopt - PetPals</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
-  <link th:href="@{/css/styles.css}" rel="stylesheet"/>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Inter', sans-serif; background: #f8f9fa; }
+    
+    /* Navbar */
+    .navbar { background: white; padding: 1rem 0; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+    .navbar-brand { display: flex; align-items: center; gap: 0.5rem; font-size: 1.5rem; font-weight: 700; color: #333; text-decoration: none; }
+    .navbar-brand i { color: #00b4d8; font-size: 1.8rem; }
+    .nav-links { list-style: none; display: flex; gap: 2rem; margin: 0; }
+    .nav-links a { color: #666; text-decoration: none; font-weight: 500; }
+    .nav-links a.active { color: #00b4d8; }
+    .user-icon { width: 40px; height: 40px; background: #f0f0f0; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+    
+    /* Hero Section */
+    .hero-section { text-align: center; padding: 3rem 0 2rem; }
+    .hero-section h1 { font-size: 3rem; font-weight: 800; margin-bottom: 1rem; }
+    .hero-section p { color: #666; font-size: 1.1rem; }
+    
+    /* Search Bar */
+    .search-container { max-width: 800px; margin: 2rem auto; position: relative; }
+    .search-input { width: 100%; padding: 1rem 1rem 1rem 3rem; border: 1px solid #e0e0e0; border-radius: 12px; font-size: 1rem; }
+    .search-icon { position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); color: #999; }
+    
+    /* Filters */
+    .filters { display: flex; gap: 1rem; margin-bottom: 2rem; align-items: center; }
+    .filter-btn { padding: 0.6rem 1.2rem; border: 1px solid #e0e0e0; background: white; border-radius: 8px; font-weight: 500; cursor: pointer; }
+    .filter-btn i { margin-left: 0.5rem; }
+    .reset-btn { color: #666; background: none; border: none; cursor: pointer; margin-left: auto; }
+    
+    /* Pet Grid */
+    .pet-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; margin-bottom: 3rem; }
+    .pet-card { background: white; border-radius: 20px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.08); transition: transform 0.3s; cursor: pointer; }
+    .pet-card:hover { transform: translateY(-8px); }
+    .pet-image { width: 100%; height: 280px; object-fit: cover; }
+    .pet-info { padding: 1.5rem; }
+    .pet-name { font-size: 1.3rem; font-weight: 700; margin-bottom: 0.5rem; }
+    .pet-details { color: #666; font-size: 0.95rem; }
+    
+    /* Load More Button */
+    .load-more-container { text-align: center; padding: 2rem 0; }
+    .btn-load-more { background: #00b4d8; color: white; border: none; padding: 0.75rem 3rem; border-radius: 10px; font-weight: 600; font-size: 1rem; }
+    .btn-load-more:hover { background: #0096c7; }
+    
+    @media (max-width: 768px) {
+      .pet-grid { grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+      .hero-section h1 { font-size: 2rem; }
+    }
+  </style>
 </head>
 <body>
-<div class="container py-5 fade-in">
-  <!-- Navigation -->
-  <div class="d-flex align-items-center mb-4">
-    <a href="/" class="btn btn-outline-dark me-3">
-      <i class="fas fa-arrow-left"></i> Back to Home
-    </a>
-    <div class="page-header flex-grow-1 text-center">
-      <h1><i class="fas fa-paw"></i> All Pets</h1>
-      <p class="mb-0">Browse all pets in our care</p>
-    </div>
-  </div>
 
-  <!-- Action Bar -->
-  <div class="d-flex justify-content-between align-items-center mb-4">
-    <div class="d-flex align-items-center">
-      <span class="text-muted me-3">
-        <i class="fas fa-list"></i> <span th:text="${#lists.size(pets)}">0</span> pets found
-      </span>
-    </div>
-    <a href="/add" class="btn btn-success">
-      <i class="fas fa-plus"></i> Add New Pet
-    </a>
-  </div>
-
-  <!-- Pets Grid -->
-  <div class="row" th:if="${pets != null and #lists.size(pets) > 0}">
-    <div class="col-lg-4 col-md-6 mb-4 slide-in" th:each="pet : ${pets}">
-      <div class="card h-100">
-        <div class="position-relative">
-          <img th:src="${pet.imageUrl}" class="card-img-top" style="height:250px; object-fit:cover;" alt="Pet photo"/>
-          <div class="position-absolute top-0 end-0 m-3">
-            <span class="pet-status" 
-                  th:classappend="${pet.status == 'Available'} ? 'status-available' : (${pet.status == 'Adopted'} ? 'status-adopted' : 'status-pending')">
-              <i class="fas" 
-                 th:classappend="${pet.status == 'Available'} ? 'fa-check-circle' : (${pet.status == 'Adopted'} ? 'fa-heart' : 'fa-clock')"></i>
-              <span th:text="${pet.status}">Status</span>
-            </span>
-          </div>
-        </div>
-        <div class="card-body d-flex flex-column">
-          <div class="d-flex justify-content-between align-items-start mb-2">
-            <h5 class="card-title mb-0" th:text="${pet.name}">Name</h5>
-            <div class="text-muted">
-              <i class="fas fa-tag"></i>
-            </div>
-          </div>
-          
-          <div class="mb-3">
-            <p class="text-muted mb-1">
-              <i class="fas fa-dna me-2"></i><strong>Breed:</strong> <span th:text="${pet.breed}">Breed</span>
-            </p>
-            <p class="text-muted mb-1" th:if="${pet.species}">
-              <i class="fas fa-paw me-2"></i><strong>Species:</strong> <span th:text="${pet.species}">Species</span>
-            </p>
-            <p class="text-muted mb-1" th:if="${pet.age}">
-              <i class="fas fa-birthday-cake me-2"></i><strong>Age:</strong> <span th:text="${pet.age}">Age</span>
-            </p>
-          </div>
-          
-          <div class="d-grid mt-auto">
-            <a th:href="@{/pets/{id}(id=${pet.id})}" class="btn btn-primary">
-              <i class="fas fa-eye"></i> View Details
-            </a>
-          </div>
-        </div>
+<!-- Navbar -->
+<nav class="navbar">
+  <div class="container">
+    <div class="d-flex justify-content-between align-items-center w-100">
+      <a href="/" class="navbar-brand">
+        <i class="fas fa-paw"></i>
+        <span>PetPals</span>
+      </a>
+      <ul class="nav-links d-none d-md-flex">
+        <li><a href="/">Home</a></li>
+        <li><a href="/pets" class="active">Adopt</a></li>
+        <li><a href="#">About Us</a></li>
+      </ul>
+      <div class="user-icon">
+        <i class="fas fa-user"></i>
       </div>
     </div>
   </div>
+</nav>
 
-  <!-- Empty State -->
-  <div th:if="${pets == null or #lists.isEmpty(pets)}" class="text-center py-5">
-    <div class="alert alert-info d-inline-block">
-      <i class="fas fa-search fa-2x mb-3 d-block"></i>
-      <h4>No pets found</h4>
-      <p class="mb-3">Be the first to add a pet to our portal!</p>
-      <a href="/add" class="btn btn-primary">
-        <i class="fas fa-plus"></i> Add First Pet
-      </a>
-    </div>
+<!-- Hero Section -->
+<section class="hero-section">
+  <div class="container">
+    <h1>Meet Your New Best Friend</h1>
+    <p>Browse our available pets and find the perfect companion to welcome into your home.</p>
+  </div>
+</section>
+
+<!-- Search Bar -->
+<div class="container">
+  <div class="search-container">
+    <i class="fas fa-search search-icon"></i>
+    <input type="text" class="search-input" placeholder="Search by name, breed, species...">
   </div>
 </div>
 
-<!-- Floating Action Button -->
-<div class="floating-action">
-  <a href="/add" class="btn btn-success" title="Add New Pet">
-    <i class="fas fa-plus"></i>
-  </a>
+<!-- Filters -->
+<div class="container">
+  <div class="filters">
+    <button class="filter-btn">Species <i class="fas fa-chevron-down"></i></button>
+    <button class="filter-btn">Age <i class="fas fa-chevron-down"></i></button>
+    <button class="filter-btn">Size <i class="fas fa-chevron-down"></i></button>
+    <button class="filter-btn">Gender <i class="fas fa-chevron-down"></i></button>
+    <button class="reset-btn"><i class="fas fa-times"></i> Reset All</button>
+  </div>
+</div>
+
+<!-- Pet Grid -->
+<div class="container">
+  <div class="pet-grid">
+    
+    <div class="pet-card">
+      <img src="https://images.unsplash.com/photo-1633722715463-d30f4f325e24?w=600&q=80" class="pet-image" alt="Buddy">
+      <div class="pet-info">
+        <div class="pet-name">Buddy</div>
+        <div class="pet-details">2 years • Golden Retriever</div>
+      </div>
+    </div>
+    
+    <div class="pet-card">
+      <img src="https://images.unsplash.com/photo-1574144611937-0df059b5ef3e?w=600&q=80" class="pet-image" alt="Luna">
+      <div class="pet-info">
+        <div class="pet-name">Luna</div>
+        <div class="pet-details">1 year • Domestic Shorthair</div>
+      </div>
+    </div>
+    
+    <div class="pet-card">
+      <img src="https://images.unsplash.com/photo-1543466835-00a7907e9de1?w=600&q=80" class="pet-image" alt="Charlie">
+      <div class="pet-info">
+        <div class="pet-name">Charlie</div>
+        <div class="pet-details">3 years • Beagle</div>
+      </div>
+    </div>
+    
+    <div class="pet-card">
+      <img src="https://images.unsplash.com/photo-1596854407944-bf87f6fdd49e?w=600&q=80" class="pet-image" alt="Lucy">
+      <div class="pet-info">
+        <div class="pet-name">Lucy</div>
+        <div class="pet-details">5 years • Siamese</div>
+      </div>
+    </div>
+    
+    <div class="pet-card">
+      <img src="https://images.unsplash.com/photo-1568572933382-74d440642117?w=600&q=80" class="pet-image" alt="Max">
+      <div class="pet-info">
+        <div class="pet-name">Max</div>
+        <div class="pet-details">4 years • German Shepherd</div>
+      </div>
+    </div>
+    
+    <div class="pet-card">
+      <img src="https://images.unsplash.com/photo-1552053831-71594a27632d?w=600&q=80" class="pet-image" alt="Bella">
+      <div class="pet-info">
+        <div class="pet-name">Bella</div>
+        <div class="pet-details">2 years • Labrador</div>
+      </div>
+    </div>
+    
+    <div class="pet-card">
+      <img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?w=600&q=80" class="pet-image" alt="Milo">
+      <div class="pet-info">
+        <div class="pet-name">Milo</div>
+        <div class="pet-details">6 months • Tabby</div>
+      </div>
+    </div>
+    
+    <div class="pet-card">
+      <img src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=600&q=80" class="pet-image" alt="Daisy">
+      <div class="pet-info">
+        <div class="pet-name">Daisy</div>
+        <div class="pet-details">3 years • Poodle</div>
+      </div>
+    </div>
+    
+  </div>
+</div>
+
+<!-- Load More Button -->
+<div class="load-more-container">
+  <button class="btn-load-more">Load More</button>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
